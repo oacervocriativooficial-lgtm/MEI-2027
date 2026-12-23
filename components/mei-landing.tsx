@@ -40,6 +40,13 @@ const faqItems = [
   ['E se eu comprar e não gostar?', 'Você pode solicitar o reembolso dentro de 7 dias, seguindo o canal e as condições informados na compra.'],
 ]
 
+const testimonials = [
+  { src: '/images/depoimentos/camila.webp', alt: 'Conversa de WhatsApp com Camila mostrando fichas impressas sobre a mesa e elogiando a leitura dos exemplos' },
+  { src: '/images/depoimentos/juliana.webp', alt: 'Conversa de WhatsApp com Juliana mostrando a ficha 14 impressa e contando que está gostando do material' },
+  { src: '/images/depoimentos/andre.webp', alt: 'Conversa de WhatsApp com André mostrando fichas impressas ao lado do computador' },
+  { src: '/images/depoimentos/rafael.webp', alt: 'Conversa de WhatsApp com Rafael mostrando duas fichas impressas sobre faturamento' },
+]
+
 function OfferBar() {
   const [today, setToday] = useState('')
   useEffect(() => {
@@ -192,9 +199,9 @@ function TestimonialsSection() {
         <h2 className="font-serif testimonials-title" id="testimonials-title">Veja o que dizem sobre o material</h2>
         <p className="section-description testimonials-description">A opinião de quem já recebeu e consultou as fichas.</p>
       </div>
-      <div className="sheet-marquee testimonial-marquee" aria-label="Carrossel com espaços reservados para prints de depoimentos reais">
+      <div className="sheet-marquee testimonial-marquee" aria-label="Carrossel com prints de depoimentos de clientes">
         <div className="sheet-track testimonial-track">
-          {[1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4].map((number, position) => <div className="testimonial-slot" key={position} aria-hidden={position >= 4 ? true : undefined}><span>ESPAÇO PARA PRINT</span><strong>{String(number).padStart(2, '0')}</strong><small>Substituir por depoimento real</small></div>)}
+          {[...testimonials, ...testimonials, ...testimonials].map((item, position) => <figure className="testimonial-slot" key={position} aria-hidden={position >= testimonials.length ? true : undefined}><img src={item.src} alt={position >= testimonials.length ? '' : item.alt} width={788} height={1600} loading="lazy" decoding="async" /></figure>)}
         </div>
       </div>
     </section>
@@ -290,7 +297,6 @@ function Footer() {
   return (
     <footer className="site-footer">
       <strong>MEI 2027 em Fichas</strong>
-      <nav aria-label="Links do rodapé"><a href={process.env.NEXT_PUBLIC_SUPPORT_URL || '#suporte'}>Suporte</a><a href={process.env.NEXT_PUBLIC_TERMS_URL || '#termos'}>Termos</a><a href={process.env.NEXT_PUBLIC_PRIVACY_URL || '#privacidade'}>Privacidade</a><a href={process.env.NEXT_PUBLIC_REFUND_URL || '#reembolso'}>Reembolso</a></nav>
       <p>Material educativo independente. Não substitui orientação contábil individual.</p>
       <small>© {year} MEI 2027 em Fichas. Todos os direitos reservados.</small>
     </footer>
