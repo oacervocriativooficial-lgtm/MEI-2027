@@ -122,6 +122,11 @@ img { display: block; }
 .sheet-marquee { overflow: hidden; width: 100%; }
 .sheet-track { animation: move-left 48s linear infinite; display: flex; gap: 16px; width: max-content; }
 .sheet-marquee-reverse .sheet-track { animation-name: move-right; }
+.sheet-image { background: var(--white); border: 1px solid rgba(32,38,53,.12); border-radius: 12px; box-shadow: 0 6px 16px rgba(32,38,53,.08); flex: 0 0 240px; margin: 0; overflow: hidden; }
+.sheet-image img { aspect-ratio: 2 / 3; display: block; height: auto; object-fit: cover; width: 100%; }
+.complete-plan .original-price { margin-top: auto; }
+.complete-plan .complete-price-prefix { margin: 4px 0 1px; }
+.complete-plan .complete-price { margin-top: 0; }
 .sheet-placeholder { background: var(--white); border: 1px solid rgba(32,38,53,.12); border-radius: 12px; box-shadow: 0 6px 16px rgba(32,38,53,.08); flex: 0 0 240px; height: 337px; padding: 12px; }
 .sheet-paper { align-items: center; border: 1px dashed rgba(34,98,56,.55); border-radius: 7px; display: flex; flex-direction: column; height: 100%; justify-content: center; position: relative; text-align: center; }
 .sheet-index { color: var(--brand); font-size: 10px; font-weight: 800; left: 10px; position: absolute; top: 10px; }
@@ -326,6 +331,7 @@ img { display: block; }
   .sheet-bands { gap: 11px; margin: 28px -18px 24px; width: calc(100% + 36px); }
   .sheet-track { gap: 12px; }
   .sheet-placeholder { border-radius: 10px; flex-basis: 200px; height: 281px; padding: 10px; }
+  .sheet-image { border-radius: 10px; flex-basis: 200px; }
   .sheet-label { font-size: 15px; }
   .inside-count { font-size: 19px; }
   .inside-details h3 { font-size: 17px; }
