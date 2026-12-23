@@ -145,8 +145,10 @@ img { display: block; }
 .identity-card h3 { font-family: var(--font-bricolage), Georgia, serif; font-size: 18px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; }
 .identity-card p { color: rgba(32,38,53,.76); font-size: 14px; line-height: 1.65; margin: 0; }
 .problem-block { background: var(--brand); border-radius: 22px; color: var(--white); margin: 38px auto 0; max-width: 900px; padding: 32px 28px; text-align: center; }
-.problem-block h3 { color: var(--yellow); font-family: var(--font-bricolage), Georgia, serif; font-size: 28px; font-weight: 800; margin: 0 0 10px; }
-.problem-block p { line-height: 1.75; margin: 0 auto 18px; max-width: 720px; }
+.problem-block h3 { color: var(--white); font-family: var(--font-bricolage), Georgia, serif; font-size: 28px; font-weight: 800; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+.problem-block h3 span { display: block; }
+.problem-block p { line-height: 1.6; margin: 0 auto; max-width: 720px; }
+.problem-block + .cta { margin-top: 24px; }
 .cta-subtle { background: var(--yellow); box-shadow: 0 4px 0 rgba(32,38,53,.75); color: var(--graphite); }
 
 .bonus-grid { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 auto 34px; max-width: 980px; }
@@ -183,6 +185,8 @@ img { display: block; }
 .plan-name { font-family: var(--font-bricolage), Georgia, serif; font-size: 25px; font-weight: 800; }
 .basic-plan .plan-name { display: block; text-align: center; }
 .exclusive-badge { align-self: center; color: var(--graphite); font-size: 13px; margin: -45px 0 15px; padding: 8px 18px; text-align: center; }
+.exclusive-badge strong { background: var(--yellow); border-radius: 999px; display: inline-block; letter-spacing: .6px; padding: 6px 16px; text-transform: uppercase; }
+.price-section .price-title { font-size: 40px; letter-spacing: .5px; margin: 0; }
 .complete-label { color: var(--brand); font-family: var(--font-bricolage), Georgia, serif; font-size: 23px; font-weight: 800; letter-spacing: .6px; text-align: center; }
 .complete-mockup { margin: 4px auto 8px; max-width: 410px; width: 100%; }
 .complete-mockup .product-art { aspect-ratio: 1 / 1; max-width: none; }
@@ -318,12 +322,12 @@ img { display: block; }
   .topic-list { grid-template-columns: 1fr; }
   .topic-list li { font-size: 14px; padding: 9px 2px; }
   .inside-closing { font-size: 14px; }
-  .inside-details .cta, .problem-block .cta, .bonuses-section > .cta, .faq-section > .cta { width: 100%; }
+  .inside-details .cta, .problem-block + .cta, .bonuses-section > .cta, .faq-section > .cta { width: 100%; }
   .identity-grid { grid-template-columns: 1fr; gap: 12px; }
   .identity-card { min-height: 0; padding: 18px; }
   .identity-card h3 { font-size: 17px; }
-  .problem-block { border-radius: 18px; margin-top: 24px; padding: 25px 18px; }
-  .problem-block h3 { font-size: 24px; }
+  .problem-block { border-radius: 18px; margin-top: 24px; padding: 24px 12px; }
+  .problem-block h3 { font-size: 21px; }
   .problem-block p { font-size: 14px; }
   .bonus-grid { grid-template-columns: 1fr; gap: 14px; }
   .bonus-card { gap: 14px; grid-template-columns: minmax(102px, .68fr) 1.32fr; padding: 14px; }
@@ -336,6 +340,7 @@ img { display: block; }
   .price-section { padding: 58px 16px 42px; }
   .price-section .section-heading { margin-bottom: 30px; }
   .price-section .section-heading h2 { font-size: 32px; }
+  .price-section .price-title { font-size: 24px; }
   .price-section .section-description { font-size: 14px; }
   .plans-grid { grid-template-columns: 1fr; gap: 25px; }
   .plan-card { border-radius: 18px; padding: 22px 19px; }

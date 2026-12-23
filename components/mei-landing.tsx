@@ -122,15 +122,15 @@ function InsideSection() {
 function IdentitySection() {
   return (
     <section className="identity-section section-white" aria-labelledby="identity-title">
-      <SectionHeading eyebrow="Você se identifica?" tag="VOCÊ SE IDENTIFICA?" title="Este material é para você se…" />
+      <SectionHeading eyebrow="Para quem é" tag="VOCÊ SE IDENTIFICA?" title="Este material é para você se…" />
       <div className="identity-grid">
         {identityCards.map(([title, text], index) => <article className="identity-card" key={title}><span className="identity-mark" aria-hidden="true">{['?', '≠', '✓', '◉', '↗'][index]}</span><h3>{title}</h3><p>{text}</p></article>)}
       </div>
       <div className="problem-block">
-        <h3>O problema não é você.</h3>
-        <p>Regras, siglas e procedimentos podem parecer complicados quando aparecem em textos longos e informações espalhadas. Foi para organizar essas explicações de forma simples e visual que estas fichas foram criadas.</p>
-        <CTA variant="subtle">Quero conhecer as fichas</CTA>
+        <h3><span>Suas dúvidas do MEI,</span> <span>organizadas em um só lugar.</span></h3>
+        <p>Faturamento, DAS, notas fiscais e declaração ficam mais fáceis de acompanhar com explicações simples e exemplos visuais. As fichas reúnem esses assuntos para você esclarecer dúvidas, encontrar o próximo passo e organizar a rotina do seu negócio.</p>
       </div>
+      <CTA>Quero conhecer as fichas</CTA>
     </section>
   )
 }
@@ -199,7 +199,7 @@ function PriceSection() {
   return (
     <section className="price-section" id="preco" aria-labelledby="price-title">
       <div className="price-inner">
-        <SectionHeading eyebrow="Aproveite!" tag="⚡ OFERTA ESPECIAL" title="Escolha seu acesso" description="Receba as 80 fichas ilustradas para consultar sobre o MEI em 2027. Escolha o básico ou leve o completo com os quatro bônus de organização." />
+        <div className="section-heading"><h2 className="font-serif price-title" id="price-title">ESCOLHA O SEU ACESSO</h2></div>
         <div className="plans-grid">
           <article className="plan-card basic-plan" aria-labelledby="basic-title">
             <span className="plan-name" id="basic-title">Plano Básico</span>
