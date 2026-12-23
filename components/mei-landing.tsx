@@ -37,7 +37,7 @@ const faqItems = [
   ['O que está incluso no acesso?', 'O básico de R$ 17,00 inclui as 80 fichas ilustradas. O completo de R$ 27,90 inclui as mesmas fichas e os quatro bônus apresentados na página.'],
   ['Funciona sem internet?', 'Depois de baixar os arquivos, você pode consultar o PDF sem internet. Links e serviços oficiais online precisam de conexão.'],
   ['Como recebo o material?', 'Após a confirmação do pagamento, você recebe as instruções pelo canal informado na compra. Os arquivos disponíveis correspondem ao plano escolhido.'],
-  ['E se eu comprar e não gostar?', 'Você pode solicitar o reembolso dentro de 7 dias, seguindo o canal e as condições informados na compra.'],
+  ['Como funciona a garantia?', 'Você pode conhecer o material durante 7 dias. Se decidir que não é para você, solicite o reembolso dentro desse prazo.'],
 ]
 
 const testimonials = [
@@ -269,15 +269,15 @@ function GuaranteeSection() {
 
 function AccessSection() {
   const steps = [
-    ['Faça o pedido', 'Escolha o plano e finalize o pedido na página de pagamento.'],
-    ['Receba seu acesso', 'Após a confirmação do pagamento, receba as instruções para acessar e baixar os arquivos.'],
-    ['Consulte onde e quando quiser', 'Abra as fichas no celular, tablet ou computador. Se preferir, imprima as páginas para consultar.'],
+    ['Faça o pedido', 'Clique no botão de compra e finalize o pedido na página de pagamento seguro.'],
+    ['Receba no WhatsApp', 'Enviaremos para você o link de acesso via WhatsApp e e-mail logo após a confirmação de pagamento.'],
+    ['Baixe e imprima', 'Após a confirmação do pagamento, baixe as fichas em PDF e imprima para ter as explicações e os exemplos sempre à mão.'],
   ]
   return (
     <section className="access-section section-blue" aria-labelledby="access-title">
       <SectionHeading eyebrow="Simples assim" tag="SIMPLES ASSIM" title="Como tenho acesso ao material?" />
       <div className="steps-grid">{steps.map(([title, text], index) => <article className="step-card" key={title}><span className="step-number">{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
-      <div className="access-note"><h3>Acesso aos arquivos</h3><p>Depois de baixar os arquivos, você pode continuar consultando o material no seu ritmo.</p></div>
+      <div className="access-note"><h3>Acesso vitalício</h3><p>Acesse o material sempre que precisar e baixe os arquivos para consultar ou imprimir quando quiser.</p></div>
     </section>
   )
 }
