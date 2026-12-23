@@ -54,9 +54,9 @@ button, a { font: inherit; }
 a { color: inherit; }
 img { display: block; }
 
-.offer-bar { align-items: center; background: var(--brand); color: var(--white); display: flex; font-size: 13px; font-weight: 700; gap: 4px; justify-content: center; min-height: 36px; padding: 6px 12px; text-align: center; }
-.offer-warning { color: var(--yellow); display: inline-flex; height: 16px; width: 16px; }
-.offer-warning svg { height: 16px; width: 16px; }
+.offer-bar { align-items: center; background: var(--brand); color: var(--white); display: flex; font-size: 15px; font-weight: 700; gap: 5px; justify-content: center; min-height: 40px; padding: 8px 12px; text-align: center; white-space: nowrap; }
+.offer-warning { color: var(--yellow); display: inline-flex; flex: 0 0 auto; height: 17px; width: 17px; }
+.offer-warning svg { height: 17px; width: 17px; }
 .hero { background: var(--white); padding: 52px 24px 64px; }
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr); grid-template-rows: repeat(6, auto); margin: 0 auto; max-width: 1120px; column-gap: 36px; align-items: center; }
 .hero-copy { display: contents; }
@@ -182,10 +182,8 @@ img { display: block; }
 .section-heading .testimonials-title { max-width: none; text-wrap: initial; white-space: nowrap; }
 .testimonials-description { max-width: none; white-space: nowrap; }
 .testimonial-track { animation-duration: 36s; gap: 18px; }
-.testimonial-slot { align-items: center; aspect-ratio: 9 / 16; background: var(--graphite); flex: 0 0 280px; border: 2px dashed rgba(255,255,255,.66); border-radius: 18px; color: var(--white); display: flex; flex-direction: column; justify-content: center; padding: 12px; text-align: center; }
-.testimonial-slot span { color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: 1px; }
-.testimonial-slot strong { font-family: var(--font-bricolage), Georgia, serif; font-size: 42px; line-height: 1.2; }
-.testimonial-slot small { font-size: 11px; line-height: 1.4; }
+.testimonial-slot { background: var(--graphite); border-radius: 18px; box-shadow: 0 12px 28px rgba(32, 38, 53, .18); flex: 0 0 280px; margin: 0; overflow: hidden; }
+.testimonial-slot img { display: block; height: auto; width: 100%; }
 
 .price-section { background: var(--brand); color: var(--white); padding: 84px 24px 58px; }
 .price-inner { margin: 0 auto; max-width: 1100px; }
@@ -292,7 +290,7 @@ img { display: block; }
 .site-footer small { color: rgba(255,255,255,.72); font-size: 11px; }
 
 @media (max-width: 767px) {
-  .offer-bar { font-size: 11px; min-height: 33px; padding-left: 8px; padding-right: 8px; }
+  .offer-bar { font-size: clamp(11px, 3.4vw, 14px); gap: 4px; min-height: 38px; padding-left: 6px; padding-right: 6px; }
   .hero { padding: 20px 18px 42px; }
   .hero-layout { display: flex; flex-direction: column; gap: 0; }
   .hero-copy { align-items: center; display: flex; flex-direction: column; width: 100%; }
