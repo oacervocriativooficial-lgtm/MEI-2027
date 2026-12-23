@@ -69,7 +69,7 @@ function AvatarProof() {
       <div className="avatar-stack" aria-label="Cinco fotografias de alunos">
         {avatars.map((src, index) => <img key={src} src={src} alt="" loading="lazy" width="36" height="36" />)}
       </div>
-      <strong>Mais de 5.850 alunos!</strong>
+      <strong>+580 alunos satisfeitos!</strong>
     </div>
   )
 }
@@ -106,7 +106,7 @@ function MovingSheets({ reverse = false, offset = 0 }: { reverse?: boolean; offs
 function InsideSection() {
   return (
     <section className="inside section-blue" aria-labelledby="inside-title">
-      <SectionHeading eyebrow="Conheça o material" tag="O MATERIAL POR DENTRO" title="Veja como o material é por dentro" description="Fichas ilustradas e organizadas por assunto, com explicações simples, exemplos práticos e próximos passos para ajudar você a consultar as regras e organizar a rotina do MEI." />
+      <SectionHeading eyebrow="Conheça o material" tag="Prévia das páginas" title="Veja como o material é por dentro" description="Fichas ilustradas e organizadas por assunto, com explicações simples, exemplos práticos e próximos passos para ajudar você a consultar as regras e organizar a rotina do MEI." />
       <div className="sheet-bands"><MovingSheets /><MovingSheets reverse offset={12} /></div>
       <div className="inside-details">
         <p className="inside-count">80 fichas ilustradas em 8 blocos para entender o MEI em 2027 e consultar no dia a dia.</p>
@@ -124,7 +124,7 @@ function IdentitySection() {
     <section className="identity-section section-white" aria-labelledby="identity-title">
       <SectionHeading eyebrow="Para quem é" tag="VOCÊ SE IDENTIFICA?" title="Este material é para você se…" />
       <div className="identity-grid">
-        {identityCards.map(([title, text], index) => <article className="identity-card" key={title}><span className="identity-mark" aria-hidden="true">{['?', '≠', '✓', '◉', '↗'][index]}</span><h3>{title}</h3><p>{text}</p></article>)}
+        {identityCards.map(([title, text], index) => <article className="identity-card" key={title}><span className="identity-mark" aria-hidden="true">{['🤔', '💰', '🧾', '🖼️', '🔎'][index]}</span><h3>{title}</h3><p>{text}</p></article>)}
       </div>
       <div className="problem-block">
         <h3><span>Suas dúvidas do MEI,</span> <span>organizadas em um só lugar.</span></h3>
@@ -167,8 +167,8 @@ function TestimonialsSection() {
     <section className="testimonials-section section-white" aria-labelledby="testimonials-title">
       <div className="section-heading testimonials-heading">
         <span className="section-tag">DEPOIMENTOS</span>
-        <h2 className="font-serif testimonials-title" id="testimonials-title">Veja o que os alunos dizem</h2>
-        <p className="section-description testimonials-description">Conheça as experiências de quem utilizou o material.</p>
+        <h2 className="font-serif testimonials-title" id="testimonials-title">Veja o que dizem sobre o material</h2>
+        <p className="section-description testimonials-description">A opinião de quem já recebeu e consultou as fichas.</p>
       </div>
       <div className="sheet-marquee testimonial-marquee" aria-label="Carrossel com espaços reservados para prints de depoimentos reais">
         <div className="sheet-track testimonial-track">

@@ -62,7 +62,7 @@ img { display: block; }
 .hero-copy { display: contents; }
 .hero-identification { color: var(--brand); font-family: var(--font-bricolage), Georgia, serif; font-size: 25px; font-weight: 800; grid-column: 1; grid-row: 1; margin: 8px 0; text-align: center; transform: rotate(-2deg); }
 .hero h1 { color: var(--graphite); font-family: var(--font-bricolage), Georgia, serif; font-size: clamp(32px, 3.5vw, 43px); font-weight: 800; grid-column: 1; grid-row: 2; letter-spacing: -1.6px; line-height: 1.13; margin: 0 auto 18px; max-width: 540px; text-align: center; text-wrap: balance; }
-.hero h1 strong { font-weight: 800; }
+.hero h1 strong { background: var(--brand); border-radius: 14px; box-decoration-break: clone; -webkit-box-decoration-break: clone; box-shadow: 0 4px 0 var(--yellow); color: var(--white); font-weight: 800; padding: 0 10px 2px; }
 .hero-media { align-self: center; grid-column: 2; grid-row: 1 / span 6; min-width: 0; }
 .hero-description { color: rgba(32, 38, 53, 0.78); font-size: 16px; grid-column: 1; grid-row: 3; line-height: 1.8; margin: 10px auto 22px; max-width: 525px; text-align: center; }
 .cta { align-items: center; background: var(--brand); border: 0; border-radius: 19px; box-shadow: 0 4px 0 rgba(32, 38, 53, 0.9); color: var(--white); display: flex; font-size: 16px; font-weight: 750; gap: 12px; justify-content: center; line-height: 1.25; margin: 2px auto 14px; max-width: 100%; min-height: 54px; padding: 14px 24px; text-align: center; text-decoration: none; transition: transform 160ms ease, box-shadow 160ms ease; width: fit-content; }
@@ -122,7 +122,6 @@ img { display: block; }
 .sheet-marquee { overflow: hidden; width: 100%; }
 .sheet-track { animation: move-left 48s linear infinite; display: flex; gap: 16px; width: max-content; }
 .sheet-marquee-reverse .sheet-track { animation-name: move-right; }
-.sheet-marquee:hover .sheet-track { animation-play-state: paused; }
 .sheet-placeholder { background: var(--white); border: 1px solid rgba(32,38,53,.12); border-radius: 12px; box-shadow: 0 6px 16px rgba(32,38,53,.08); flex: 0 0 240px; height: 337px; padding: 12px; }
 .sheet-paper { align-items: center; border: 1px dashed rgba(34,98,56,.55); border-radius: 7px; display: flex; flex-direction: column; height: 100%; justify-content: center; position: relative; text-align: center; }
 .sheet-index { color: var(--brand); font-size: 10px; font-weight: 800; left: 10px; position: absolute; top: 10px; }
@@ -141,7 +140,7 @@ img { display: block; }
 
 .identity-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 auto; max-width: 1000px; }
 .identity-card { background: var(--white); border: 1px solid rgba(32,38,53,.1); border-radius: 18px; box-shadow: 0 5px 16px rgba(32,38,53,.05); min-height: 208px; padding: 22px; }
-.identity-mark { align-items: center; background: var(--yellow); border-radius: 50%; color: var(--graphite); display: flex; font-family: var(--font-bricolage), Georgia, serif; font-size: 17px; font-weight: 800; height: 34px; justify-content: center; margin-bottom: 14px; width: 34px; }
+.identity-mark { align-items: center; background: var(--yellow); border-radius: 50%; color: var(--graphite); display: flex; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 18px; font-weight: 400; height: 34px; line-height: 1; justify-content: center; margin-bottom: 14px; width: 34px; }
 .identity-card h3 { font-family: var(--font-bricolage), Georgia, serif; font-size: 18px; font-weight: 800; line-height: 1.25; margin: 0 0 8px; }
 .identity-card p { color: rgba(32,38,53,.76); font-size: 14px; line-height: 1.65; margin: 0; }
 .problem-block { background: var(--brand); border-radius: 22px; color: var(--white); margin: 38px auto 0; max-width: 900px; padding: 32px 28px; text-align: center; }
@@ -348,8 +347,8 @@ img { display: block; }
   .bonus-card-copy p { font-size: 13px; }
   .testimonial-track { gap: 12px; }
   .testimonial-slot { border-radius: 14px; flex-basis: 240px; }
-  .section-heading .testimonials-title { font-size: clamp(20px, 6.9vw, 30px); letter-spacing: -.6px; }
-  .testimonials-description { font-size: clamp(12px, 3.6vw, 14px); }
+  .section-heading .testimonials-title { font-size: clamp(17px, 5.6vw, 30px); letter-spacing: -.6px; }
+  .testimonials-description { font-size: clamp(11px, 3.5vw, 14px); }
   .price-section { padding: 58px 16px 42px; }
   .price-section .section-heading { margin-bottom: 30px; }
   .price-section .section-heading h2 { font-size: 32px; }
