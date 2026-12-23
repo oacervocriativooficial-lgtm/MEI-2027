@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, Check, CheckCircle2, Gift, ShieldCheck, TriangleAlert, X } from 'lucide-react'
-import { meiBonus, ProductMockup, SheetPlaceholder } from '@/components/mei-product-art'
+import { ProductMockup, SheetPlaceholder } from '@/components/mei-product-art'
 
 const avatars = [
   'https://pronunciafaciljapones.vercel.app/images/aluno-01.webp',
@@ -135,20 +135,26 @@ function IdentitySection() {
   )
 }
 
+const bonusCards = [
+  { label: 'Bônus 1', title: 'Planilha de Controle de Faturamento e Despesas', image: '/images/bonus-1-planilha.webp', value: 'R$ 29,90', text: 'Campos para registrar vendas, despesas e formas de pagamento, acompanhar o faturamento acumulado e conferir os números do seu negócio.' },
+  { label: 'Bônus 2', title: 'Calendário Visual de Obrigações do MEI', image: '/images/bonus-2-calendario.webp', value: 'R$ 19,90', text: 'Uma visão do ano para organizar os lembretes do DAS, dos registros e da declaração anual, sem deixar tudo para conferir na última hora.' },
+  { label: 'Bônus 3', title: 'Checklist Mensal do MEI Organizado', image: '/images/bonus-3-checklist.webp', value: 'R$ 14,90', text: 'Uma lista prática para conferir receitas, documentos, comprovantes e pagamentos antes de fechar o mês.' },
+  { label: 'Bônus 4', title: 'Guia Rápido dos Portais Oficiais do MEI', image: '/images/bonus-4-guia.webp', value: 'R$ 19,90', text: 'Links e caminhos de acesso para consultar o DAS, conferir sua situação no Simei, acessar a NFS-e e encontrar informações do seu cadastro.' },
+]
+
 function BonusesSection() {
-  const bonusText = [
-    'Registre vendas, despesas e formas de pagamento e acompanhe o acumulado do ano em um controle organizado.',
-    'Organize os lembretes de conferência do DAS, dos registros e da declaração anual em uma visão prática do ano.',
-    'Revise receitas, documentos, comprovantes, pagamentos e pendências antes de fechar o mês.',
-    'Encontre os canais e caminhos de consulta para DAS, Simei, NFS-e e informações do seu cadastro.',
-  ]
   return (
     <section className="bonuses-section section-blue" aria-labelledby="bonuses-title">
-      <SectionHeading eyebrow="Extras" tag="BÔNUS EXCLUSIVOS" title="4 bônus para complementar sua organização" description="No plano completo, além das 80 fichas, você recebe estes quatro materiais para colocar a organização em prática." />
+      <div className="section-heading bonus-heading">
+        <p className="handwritten">Extras</p>
+        <span className="section-tag">BÔNUS EXCLUSIVOS</span>
+        <h2 className="font-serif bonus-title" id="bonuses-title"><span>4 bônus para ajudar você a se preparar</span> <span>para as mudanças do MEI em 2027</span></h2>
+        <p className="section-description bonus-description">Além das fichas, receba uma planilha de controle, um calendário de obrigações, um checklist mensal e um guia dos portais oficiais para usar no dia a dia.</p>
+      </div>
       <div className="bonus-grid">
-        {meiBonus.map((bonus, index) => <article className="bonus-card" key={bonus.number}>
-          <div className={`bonus-card-cover ${bonus.tone}`}><span className="cover-kicker">{bonus.number}</span><strong>{bonus.title}</strong><span className="cover-format">{bonus.format}</span><span className="cover-replace">CAPA SUBSTITUÍVEL</span></div>
-          <div className="bonus-card-copy"><span className="bonus-number">{bonus.number}</span><h3>{bonus.title}</h3><p>{bonusText[index]}</p><span className="bonus-format-label">Formato: {bonus.format}.</span><span className="included-label">INCLUSO NO COMPLETO</span><span className="free-note">Sem custo adicional no completo</span></div>
+        {bonusCards.map((bonus) => <article className="bonus-card" key={bonus.label}>
+          <div className="bonus-card-image"><img src={bonus.image} alt={`Capa do livro ${bonus.title}`} width={1024} height={1536} loading="lazy" /></div>
+          <div className="bonus-card-copy"><span className="bonus-number">{bonus.label}</span><h3>{bonus.title}</h3><p>{bonus.text}</p><span className="bonus-value">Valor estimado: <del>{bonus.value}</del></span><span className="free-note">Grátis no plano completo</span></div>
         </article>)}
       </div>
       <CTA href="#plano-completo">Quero as fichas com os 4 bônus</CTA>
@@ -233,8 +239,8 @@ function PriceSection() {
             <ul className="upsell-list">{completeBenefits.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}</ul>
           </div>
           <p className="upsell-original-price">De <del>R$ 27,90</del></p>
-          <p className="upsell-price">R$ 17,00</p>
-          <p className="upsell-savings">Você economiza R$ 10,90 agora!</p>
+          <p className="upsell-price">R$ 20,90</p>
+          <p className="upsell-savings">Você economiza R$ 7,00 agora!</p>
           <div className="upsell-actions">
             {checkoutCompleteDiscount ? <a className="upsell-action upsell-action-primary" href={checkoutCompleteDiscount}>SIM, QUERO O PLANO COMPLETO</a> : <button className="upsell-action upsell-action-primary" type="button" disabled>SIM, QUERO O PLANO COMPLETO</button>}
             {checkoutBasic ? <a className="upsell-action upsell-action-secondary" href={checkoutBasic}>PREFIRO O PLANO BÁSICO POR R$ 17,00</a> : <button className="upsell-action upsell-action-secondary" type="button" disabled>PREFIRO O PLANO BÁSICO POR R$ 17,00</button>}
