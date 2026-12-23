@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, Check, CheckCircle2, Gift, ShieldCheck, TriangleAlert, X } from 'lucide-react'
-import { ProductMockup, SheetPlaceholder } from '@/components/mei-product-art'
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowRight, Check, CheckCircle2, Gift, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { ProductMockup } from '@/components/mei-product-art'
 
 const avatars = [
   'https://pronunciafaciljapones.vercel.app/images/aluno-01.webp',
@@ -92,12 +92,34 @@ function Hero() {
   )
 }
 
-function MovingSheets({ reverse = false, offset = 0 }: { reverse?: boolean; offset?: number }) {
-  const items = Array.from({ length: 12 }, (_, index) => index + 1 + offset)
+const sheetsTop = [
+  ['01', 'Qual é o limite do MEI em 2027?'],
+  ['06', 'Abri meu MEI no meio do ano: qual é meu limite?'],
+  ['10', 'R$ 110 mil ou R$ 140 mil: qual valor usar?'],
+  ['14', 'Todo Pix recebido é faturamento?'],
+  ['24', 'Vou pagar uma porcentagem sobre cada venda?'],
+  ['25', 'Como conferir o valor do meu DAS de 2027?'],
+]
+
+const sheetsBottom = [
+  ['31', 'O que muda nas regras de documento fiscal?'],
+  ['41', 'Quantos empregados o MEI pode ter em 2027?'],
+  ['54', 'O perdão apaga todo DAS atrasado?'],
+  ['58', 'Que pagamentos preciso manter em dia?'],
+  ['61', 'Quem pode retornar ao MEI em 2027?'],
+  ['71', 'A declaração entregue em 2027 informa qual ano?'],
+]
+
+function MovingSheets({ sheets, reverse = false }: { sheets: string[][]; reverse?: boolean }) {
+  const loop = [...sheets, ...sheets, ...sheets, ...sheets]
   return (
-    <div className={`sheet-marquee${reverse ? ' sheet-marquee-reverse' : ''}`} aria-label={reverse ? 'Segunda faixa de prévias substituíveis das fichas' : 'Primeira faixa de prévias substituíveis das fichas'}>
+    <div className={`sheet-marquee${reverse ? ' sheet-marquee-reverse' : ''}`} aria-label={reverse ? 'Segunda faixa de prévias das fichas' : 'Primeira faixa de prévias das fichas'}>
       <div className="sheet-track">
-        {[...items, ...items].map((index, position) => <SheetPlaceholder key={`${index}-${position}`} index={index} />)}
+        {loop.map(([number, title], position) => (
+          <figure className="sheet-image" key={`${number}-${position}`} aria-hidden={position >= sheets.length ? true : undefined}>
+            <img src={`/images/fichas/ficha-${number}.webp`} alt={`Ficha ${number}: ${title}`} width={1024} height={1536} loading="lazy" decoding="async" />
+          </figure>
+        ))}
       </div>
     </div>
   )
@@ -107,7 +129,7 @@ function InsideSection() {
   return (
     <section className="inside section-blue" aria-labelledby="inside-title">
       <SectionHeading eyebrow="Conheça o material" tag="Prévia das páginas" title="Veja como o material é por dentro" description="Fichas ilustradas e organizadas por assunto, com explicações simples, exemplos práticos e próximos passos para ajudar você a consultar as regras e organizar a rotina do MEI." />
-      <div className="sheet-bands"><MovingSheets /><MovingSheets reverse offset={12} /></div>
+      <div className="sheet-bands"><MovingSheets sheets={sheetsTop} /><MovingSheets sheets={sheetsBottom} reverse /></div>
       <div className="inside-details">
         <p className="inside-count">80 fichas ilustradas em 8 blocos para entender o MEI em 2027 e consultar no dia a dia.</p>
         <h3>Encontre orientações sobre:</h3>
@@ -189,25 +211,10 @@ function PlanBenefits({ items, complete = false }: { items: string[]; complete?:
   })}</ul>
 }
 
-function CheckoutButton({ href }: { href?: string }) {
-  if (!href) return <div className="checkout-unconfigured"><button type="button" disabled>Quero o acesso completo</button><small>Checkout a configurar para este plano.</small></div>
-  return <a className="checkout-link" href={href}>Quero o acesso completo<ArrowRight aria-hidden="true" /></a>
-}
+const CHECKOUT_BASIC_URL = 'https://pay.cakto.com.br/pmu9yvf_1535048?sck=pagina-de-vendas'
+const CHECKOUT_COMPLETE_URL = 'https://pay.cakto.com.br/36ojd6d_1534920?sck=pagina-de-vendas'
 
 function PriceSection() {
-  const checkoutBasic = process.env.NEXT_PUBLIC_CHECKOUT_BASICO
-  const checkoutComplete = process.env.NEXT_PUBLIC_CHECKOUT_COMPLETO
-  const checkoutCompleteDiscount = process.env.NEXT_PUBLIC_CHECKOUT_COMPLETO_DESCONTO
-  const [offerOpen, setOfferOpen] = useState(false)
-  const offerDialogRef = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = offerDialogRef.current
-    if (!dialog) return
-    if (offerOpen && !dialog.open) dialog.showModal()
-    if (!offerOpen && dialog.open) dialog.close()
-  }, [offerOpen])
-
   return (
     <section className="price-section" id="preco" aria-labelledby="price-title">
       <div className="price-inner">
@@ -219,7 +226,7 @@ function PriceSection() {
             <p className="price-prefix">POR APENAS</p>
             <div className="plan-price">R$ 17,00</div>
             <p className="payment-note">Pagamento único</p>
-            <button className="checkout-link basic-checkout-trigger" type="button" onClick={() => setOfferOpen(true)}>Quero o plano básico<ArrowRight aria-hidden="true" /></button>
+            <a className="checkout-link basic-checkout-trigger" href={CHECKOUT_BASIC_URL}>Quero o plano básico<ArrowRight aria-hidden="true" /></a>
             <p className="basic-offer-warning">ATENÇÃO: Logo abaixo temos uma oferta ainda mais VANTAJOSA para você! Veja <ArrowDown className="offer-arrow" aria-hidden="true" /></p>
           </article>
           <article className="plan-card complete-plan" id="plano-completo" aria-labelledby="complete-title">
@@ -228,31 +235,14 @@ function PriceSection() {
             <div className="complete-mockup"><ProductMockup /></div>
             <PlanBenefits items={completeBenefits} complete />
             <p className="original-price">De <del>R$ 89,90</del></p>
+            <p className="price-prefix complete-price-prefix">POR APENAS</p>
             <div className="plan-price complete-price">R$ 27,90</div>
             <p className="payment-note complete-payment-note">Pagamento único</p>
-            <CheckoutButton href={checkoutComplete} />
+            <a className="checkout-link" href={CHECKOUT_COMPLETE_URL}>Quero o acesso completo<ArrowRight aria-hidden="true" /></a>
             <p className="complete-security"><strong>🔒 Pagamento seguro · Acesso imediato</strong></p>
           </article>
         </div>
         <div className="trust-block"><div><strong>Sua confiança é nossa prioridade.</strong><span>Compra 100% segura com criptografia SSL.</span></div></div>
-        <dialog className="upsell-dialog" ref={offerDialogRef} aria-labelledby="upsell-title" onCancel={(event) => { event.preventDefault(); setOfferOpen(false) }} onClose={() => setOfferOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) setOfferOpen(false) }}>
-          <button className="upsell-close" type="button" aria-label="Fechar oferta" onClick={() => setOfferOpen(false)}><X aria-hidden="true" /></button>
-          <h2 className="upsell-title" id="upsell-title">Espera! Oferta exclusiva</h2>
-          <p className="upsell-subtitle">PLANO COMPLETO + 4 BÔNUS COM DESCONTO</p>
-          <div className="upsell-art"><ProductMockup /></div>
-          <div className="upsell-includes">
-            <strong>TUDO O QUE VOCÊ RECEBE</strong>
-            <ul className="upsell-list">{completeBenefits.map((item) => <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>)}</ul>
-          </div>
-          <p className="upsell-original-price">De <del>R$ 27,90</del></p>
-          <p className="upsell-price">R$ 20,90</p>
-          <p className="upsell-savings">Você economiza R$ 7,00 agora!</p>
-          <div className="upsell-actions">
-            {checkoutCompleteDiscount ? <a className="upsell-action upsell-action-primary" href={checkoutCompleteDiscount}>SIM, QUERO O PLANO COMPLETO</a> : <button className="upsell-action upsell-action-primary" type="button" disabled>SIM, QUERO O PLANO COMPLETO</button>}
-            {checkoutBasic ? <a className="upsell-action upsell-action-secondary" href={checkoutBasic}>PREFIRO O PLANO BÁSICO POR R$ 17,00</a> : <button className="upsell-action upsell-action-secondary" type="button" disabled>PREFIRO O PLANO BÁSICO POR R$ 17,00</button>}
-          </div>
-          {(!checkoutCompleteDiscount || !checkoutBasic) && <p className="upsell-note">Os links de pagamento precisam ser configurados para concluir a compra.</p>}
-        </dialog>
       </div>
     </section>
   )
