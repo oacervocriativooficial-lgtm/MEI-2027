@@ -148,7 +148,7 @@ function BonusesSection() {
       <div className="section-heading bonus-heading">
         <p className="handwritten">Extras</p>
         <span className="section-tag">BÔNUS EXCLUSIVOS</span>
-        <h2 className="font-serif bonus-title" id="bonuses-title"><span>4 bônus para ajudar você a se preparar</span> <span>para as mudanças do MEI em 2027</span></h2>
+        <h2 className="font-serif bonus-title" id="bonuses-title"><span>4 bônus para ajudar você a se preparar</span>{' '}<span>para as mudanças do MEI em 2027</span></h2>
         <p className="section-description bonus-description">Além das fichas, receba uma planilha de controle, um calendário de obrigações, um checklist mensal e um guia dos portais oficiais para usar no dia a dia.</p>
       </div>
       <div className="bonus-grid">
@@ -165,9 +165,15 @@ function BonusesSection() {
 function TestimonialsSection() {
   return (
     <section className="testimonials-section section-white" aria-labelledby="testimonials-title">
-      <SectionHeading tag="DEPOIMENTOS" title="Veja o que os alunos dizem" description="Conheça as experiências de quem utilizou o material." />
-      <div className="testimonial-slots" aria-label="Quatro espaços reservados para imagens de depoimentos reais">
-        {[1, 2, 3, 4].map((number) => <div className="testimonial-slot" key={number}><span>ESPAÇO PARA PRINT</span><strong>{String(number).padStart(2, '0')}</strong><small>Substituir por depoimento real</small></div>)}
+      <div className="section-heading testimonials-heading">
+        <span className="section-tag">DEPOIMENTOS</span>
+        <h2 className="font-serif testimonials-title" id="testimonials-title">Veja o que os alunos dizem</h2>
+        <p className="section-description testimonials-description">Conheça as experiências de quem utilizou o material.</p>
+      </div>
+      <div className="sheet-marquee testimonial-marquee" aria-label="Carrossel com espaços reservados para prints de depoimentos reais">
+        <div className="sheet-track testimonial-track">
+          {[1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4].map((number, position) => <div className="testimonial-slot" key={position} aria-hidden={position >= 4 ? true : undefined}><span>ESPAÇO PARA PRINT</span><strong>{String(number).padStart(2, '0')}</strong><small>Substituir por depoimento real</small></div>)}
+        </div>
       </div>
     </section>
   )
