@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import { Bricolage_Grotesque, Figtree } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', weight: ['400', '500', '600', '700', '800'] })
@@ -43,6 +44,17 @@ export default function RootLayout({
     <html lang="pt-BR" className="bg-background">
       <body className={`${bricolage.variable} ${figtree.variable} font-sans antialiased`}>
         {children}
+        <Script id="utmify-pixel-id" strategy="afterInteractive">
+          {`window.pixelId = "6b31569cf637968c2a125ce2";`}
+        </Script>
+        <Script id="utmify-pixel" src="https://cdn.utmify.com.br/scripts/pixel/pixel.js" strategy="afterInteractive" />
+        <Script
+          id="utmify-utms"
+          src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+          strategy="afterInteractive"
+          data-utmify-prevent-xcod-sck=""
+          data-utmify-prevent-subids=""
+        />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
